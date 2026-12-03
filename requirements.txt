@@ -1,0 +1,26 @@
+# Python 3.10 or newer
+# Install with:  pip install -r requirements.txt
+
+# Data handling
+pandas>=2.2
+numpy>=1.26
+
+# Static plots (P1, P2, P4, P5)
+matplotlib>=3.8
+seaborn>=0.13.2
+
+# Interactive plots and dashboard (P2, P3)
+plotly>=5.20
+panel>=1.4
+jupyter_bokeh>=4.0      # lets Panel widgets update live inside JupyterLab
+
+# Machine learning (P5)
+scikit-learn>=1.5
+
+# Geocoding (P3) and data download
+geopy>=2.4
+kagglehub>=0.3
+
+# Running the notebooks
+jupyterlab>=4.0
+ipykernel>=6.0

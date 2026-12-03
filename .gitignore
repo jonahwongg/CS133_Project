@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data files are downloaded automatically (see data/README.md)
+data/*.csv
+
+# Exported dashboard plots
+*.html
+
+# OS files
+.DS_Store
