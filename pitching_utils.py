@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import os
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -81,6 +82,13 @@ GROUP_COLORS = {"Fastball": "#257de0", "Breaking ball": "#f47230", "Offspeed": "
 # 2. Loading
 # ---------------------------------------------------------------------------
 
+@lru_cache(maxsize=1)
+def _download_dataset() -> Path:
+    """Download the shared Kaggle dataset once per Python process."""
+    import kagglehub
+    return Path(kagglehub.dataset_download(KAGGLE_DATASET))
+
+
 def find_csv(filename: str) -> str:
     """Return a path to ``filename``, downloading the dataset if needed.
 
@@ -109,8 +117,7 @@ def find_csv(filename: str) -> str:
             return str(candidate)
 
     try:
-        import kagglehub  # imported here so the module works without it
-        folder = kagglehub.dataset_download(KAGGLE_DATASET)
+        folder = _download_dataset()
         candidate = Path(folder) / filename
         if candidate.exists():
             return str(candidate)
