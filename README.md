@@ -90,14 +90,18 @@ hand-adjusted horizontal break. Rate stats are only analyzed for pitches thrown 
 **Machine learning** (P5):
 - **Target:** whiff % of a pitch type in a season.
 - **Features:** speed, spin, movement, release point and arm slot, the pitch's gaps from the pitcher's
-  own fastball, season, pitch type and hand. Other outcome columns are excluded to prevent leakage.
-- **Split:** `train_test_split` on pitcher IDs (80/20), so no pitcher appears in both sets.
+  own fastball, usage %, pitch type and hand. Other outcome columns are excluded to prevent leakage.
+  Usage % is included as a repertoire/deployment signal for prediction, not as a physical trait or a
+  causal explanation of whiff rate.
+- **Split:** A fixed 80/20 pitcher-level split, so no pitcher appears in both sets.
 - **Pipeline:** median imputation + scaling for numbers, one-hot encoding for categories.
-- **Models:** Ridge regression, k-nearest neighbors, random forest and gradient boosting, each tuned
-  with `GridSearchCV` or `RandomizedSearchCV` and 5-fold `GroupKFold` cross-validation.
-- **Baselines:** league-average and pitch-type-average whiff %.
-- **Metrics:** RMSE (main), MAE and R². The model with the lowest mean CV RMSE is tested once on the
-  held-out test set.
+- **Models and selection:** Ridge regression, random forest and gradient boosting are compared across
+  two feature setups over the same full-pitch population. Five-fold `GroupKFold` cross-validation
+  on training pitchers tunes Ridge's penalty and ranks each setup/model by mean pitch-weighted
+  RMSE; only the winner is scored on the test set. Partial-family scores are not compared with
+  all-pitch scores, and the same pitcher-level split is reused throughout P5.
+- **Baselines:** Training-pitch-weighted league-average and pitch-type-average whiff %.
+- **Metrics:** Pitch-weighted RMSE (main), MAE and R².
 
 ## Main results
 
@@ -106,10 +110,9 @@ hand-adjusted horizontal break. Rate stats are only analyzed for pitches thrown 
 - A slider's **speed gap from the pitcher's own fastball** predicts its whiff % better than any of its
   raw traits (P4, Q2).
 - Higher arm angles give four-seamers more vertical "ride" (r = 0.67 with Savant's arm angle), but low-angle fastballs still get more whiffs (P4, Q3).
-- The best model, **gradient boosting**, predicts whiff % on unseen pitchers with a test RMSE of about
-  6.9 points (R² 0.56). That is 34% lower than the league-average baseline and 11% lower than the
-  pitch-type-average baseline. The speed gap from the fastball and velocity are its most important
-  features (P5).
+- P5 selects the feature setup and model using training-only grouped cross-validation,
+  then reports the winner's held-out test scores beside both baseline rows. Re-run the notebook to
+  refresh those scores after changes to the selection procedure.
 
 ## Data source
 
